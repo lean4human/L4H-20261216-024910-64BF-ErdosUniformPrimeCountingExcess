@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\pi(t)$ be the number of primes up to and including $t$",
+      "id": "inclusive-prime-count",
+      "lean_fragment": "Nat.primeCounting (x + y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ 为保留符号的差值",
+      "id": "signed-excess",
+      "lean_fragment": "((Nat.primeCounting (x + y) : ℝ) -\n          (Nat.primeCounting x : ℝ) - (Nat.primeCounting y : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there a single real constant $C>0$ such that",
+      "id": "uniform-positive-real-constant",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variables $x,y$ are natural numbers subject to $2\\le y\\le x$.",
+      "id": "ordered-natural-domain",
+      "lean_fragment": "∀ x y : ℕ, 2 ≤ y → y ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\log$ 是自然对数。",
+      "id": "natural-log-scale",
+      "lean_fragment": "C * (y : ℝ) / (Real.log (y : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{for every pair of integers }x\\ge y\\ge 2?\n$$",
+      "id": "one-sided-upper-bound",
+      "lean_fragment": "((Nat.primeCounting (x + y) : ℝ) -\n          (Nat.primeCounting x : ℝ) - (Nat.primeCounting y : ℝ)) ≤\n        C * (y : ℝ) / (Real.log (y : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{对所有整数 }x\\ge y\\ge 2\\text{ 成立}\n$$\n？",
+      "id": "chinese-displayed-domain-and-bound",
+      "lean_fragment": "∀ x y : ℕ, 2 ≤ y → y ≤ x →\n      ((Nat.primeCounting (x + y) : ℝ) -\n          (Nat.primeCounting x : ℝ) - (Nat.primeCounting y : ℝ)) ≤\n        C * (y : ℝ) / (Real.log (y : ℝ)) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "目标没有其他假设。",
+      "id": "unconditional-hypotheses",
+      "lean_fragment": "noncomputable def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℕ, 2 ≤ y → y ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\\ge y\\ge2$ 使 $D(x,y)> C y/(\\log y)^2$。证明任一方向即可解决同一个问题。",
+      "id": "richards-strict-negation",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℕ, 2 ≤ y → y ≤ x →\n      ((Nat.primeCounting (x + y) : ℝ) -\n          (Nat.primeCounting x : ℝ) - (Nat.primeCounting y : ℝ)) ≤\n        C * (y : ℝ) / (Real.log (y : ℝ)) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05d5d2057e683827f693ecdae3cad106cfdff1fd",
+  "reading": {
+    "en": {
+      "contribution": "A proof supplies one positive real constant that works for every ordered pair of integers in the stated range. A disproof gives excesses larger than every proposed constant on the same scale. Either outcome resolves the boundedness question.",
+      "credit": "Paul Erdős proposed that the normalized excess is bounded above. Ian Richards proposed the opposite in the same passage of Erdős’s 1985 paper. Douglas Hensley and Ian Richards supplied the lower-bound scale through admissible sets, which yields prime intervals under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the related upper bound in equation (16).",
+      "motivation": "The number of primes in a translated interval of length y can exceed the number of primes up to y. Erdős and Richards asked whether those positive excesses stay uniformly bounded after division by y over the square of its natural logarithm.",
+      "statement": "Let $\\pi(t)$ be the number of primes up to and including $t$, and let $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ be the signed difference. Is there a single real constant $C>0$ such that\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{for every pair of integers }x\\ge y\\ge 2?\n$$\nErdős conjectured that such a constant exists. Ian Richards conjectured that for every real $C>0$ there are integers $x\\ge y\\ge2$ with $D(x,y)>C y/(\\log y)^2$. A proof in either direction settles the same question.",
+      "title": "Erdős on a uniform upper bound for prime counting excess"
+    },
+    "zh": {
+      "contribution": "证明需要给出一个适用于规定范围内所有有序整数对的正实常数。否证需要对任意候选常数找到超出它的比值。两种结果都能解决原刊提出的有界性问题。",
+      "credit": "保罗·埃尔德什在 1985 年论文中提出该比值有上界，并在同一段记录了伊恩·理查兹的相反猜想。道格拉斯·亨斯利与理查兹通过容许集得到同一尺度的下界，哈代–利特尔伍德素数元组猜想可将其转到素数区间。恩斯特·施特劳斯提出了式 (16) 的相关上界。",
+      "motivation": "长度为 y 的平移区间内，素数个数有时超过不大于 y 的素数个数。埃尔德什与理查兹问的是，把这个差值除以 y 与其自然对数平方的商之后，所得比值是否有统一上界。",
+      "statement": "设 $\\pi(t)$ 为不超过 $t$ 的素数个数，令 $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ 为保留符号的差值。是否存在同一个实常数 $C>0$，使得\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{对所有整数 }x\\ge y\\ge 2\\text{ 成立}\n$$\n？\n埃尔德什猜想存在这样的常数。伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\\ge y\\ge2$ 使 $D(x,y)> C y/(\\log y)^2$。证明任一方向即可解决同一个问题。",
+      "title": "埃尔德什关于素数计数超额的统一上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-024910-64BF-ErdosUniformPrimeCountingExcess",
+  "review_scope": {
+    "boundary_cases": "y=2 时 Real.log 2>0，且两整数区间至多有一个素数，所以 D(x,2)≤0。x=y 时同样计入。若从 x>y 的表述出发，把 x 从 y 改为 y+1 至多使差值向下变 1，此单位误差可由正且有全局下界的尺度吸收。",
+    "correspondence": {
+      "conclusion": "同一个正实常数 C 对所有允许整数对同时满足 D(x,y)≤C·y/(log y)²。因为尺度为正，取逻辑否定恰得每个正实 C 都有一对见证满足严格反向不等式。",
+      "correspondence": "将式 (17) 移项得 D(x,y)>c·y/(log y)²。以正的 y/(log y)² 相除后，原刊所谓 c 有界等价于这些比值有统一上界。有任何实上界时都可增大为正实上界。",
+      "definitions": "π(t) 计数不超过 t 的素数。先在自然数中求 x+y，再将三项素数计数分别嵌入实数取有符号差。Real.log 取自然对数，平方作用于对数值。",
+      "hypotheses": "x、y 为自然数，顺序为 2≤y≤x。源段中“充分大的 y、无穷多个 x”描述所引下界。目标量化时使用有序范围和使对数非零的下端点。",
+      "reviewer": "site-review-bC8kT8Zes5zG6QC3_0kRy2o1KQOCpfeheM7DXtdOpXw",
+      "scope": "目标固定式 (17) 后两项相反猜想所问的有界性。原刊式 (16) 提供足够条件，同页随后关于好整数密度的猜想涉及另一项量化。题面中英文使用相同的上界、范围和否定。",
+      "source_statement": "1985 年原刊第 6 节印刷第 81 页。式 (17) 对应正的尺度 y/(log y)²。紧接该式的段落记载理查兹主张任意 c 均可越过，埃尔德什主张使该式成立的 c 有上界。"
+    },
+    "dependencies": "Lean 文本引入 Mathlib，使用 Nat.primeCounting、Real.log、实数强制转换和实数运算。素数元组猜想仅用于历史下界的转译。可由整数区间的计数上界吸收有限个小 y，也可用素数计数的二阶误差估计说明施特劳斯式 (16) 的蕴含。",
+    "domains": "Lean 在 ℕ 中枚举 x、y。所有满足 x≥y≥2 的整数对唯一对应到这两个自然数。常数、差值和归一化尺度在 ℝ 中比较，因此可表达负的超额及任意实阈值。",
+    "nonvacuity": "例如 (x,y)=(2,2) 与 (3,3) 都满足前提，差值分别为 0 与 −1。每个 y≥2 都有 x=y 作为可取点，且所有这些点的对数分母严格为正。",
+    "preparer": "site-publication-05d5d2057e683827f693ecdae3cad106cfdff1fd",
+    "reviewer": "site-review-bC8kT8Zes5zG6QC3_0kRy2o1KQOCpfeheM7DXtdOpXw",
+    "source_sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
+    "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ian Richards"
+    ],
+    "locator": "Section 6, printed p. 81 (PDF p. 8), the paragraph immediately following equation (17).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős conjectured the uniform upper bound. Ian Richards conjectured its negation in the same passage. Douglas Hensley and Ian Richards established the positive lower-bound scale for admissible sets, which transfers to primes under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the different upper bound in equation (16), which implies the Erdős direction.",
+    "revision": "05d5d2057e683827f693ecdae3cad106cfdff1fd",
+    "sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4"
+  },
+  "source_digest": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
+  "sources": {
+    "README.md": {
+      "sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℕ, 2 ≤ y → y ≤ x →\n      ((Nat.primeCounting (x + y) : ℝ) -\n          (Nat.primeCounting x : ℝ) - (Nat.primeCounting y : ℝ)) ≤\n        C * (y : ℝ) / (Real.log (y : ℝ)) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85"
+  },
+  "target_id": "proposition"
+}
