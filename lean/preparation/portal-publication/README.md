@@ -33,7 +33,7 @@ Location: Section 6, printed p. 81 (PDF p. 8), the paragraph immediately followi
 
 Paul Erdős conjectured the uniform upper bound. Ian Richards conjectured its negation in the same passage. Douglas Hensley and Ian Richards established the positive lower-bound scale for admissible sets, which transfers to primes under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the different upper bound in equation (16), which implies the Erdős direction.
 
-Previous manuscript commit: `db7b59cc36f712bd086e413f3f85058b758fb8ef`
+Previous manuscript commit: `965131ea608041256f695dcd7bec342f68bc9120`
 
 ## 中文题名
 
@@ -44,8 +44,9 @@ Previous manuscript commit: `db7b59cc36f712bd086e413f3f85058b758fb8ef`
 设 $\pi(t)$ 为不超过 $t$ 的素数个数，令 $D(x,y)=\pi(x+y)-\pi(x)-\pi(y)$ 为保留符号的差值。是否存在同一个实常数 $C>0$，使得
 $$
 D(x,y)\le C\,\frac{y}{(\log y)^2}
-\qquad\text{对所有整数 }x\ge y\ge 2\text{ 成立}？
+\qquad\text{对所有整数 }x\ge y\ge 2\text{ 成立}
 $$
+？
 埃尔德什猜想存在这样的常数。伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\ge y\ge2$ 使 $D(x,y)> C y/(\log y)^2$。证明任一方向即可解决同一个问题。
 
 ## 中文假设
