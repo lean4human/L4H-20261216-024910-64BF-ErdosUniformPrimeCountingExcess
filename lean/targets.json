@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85",
       "source": {
-        "revision": "965131ea608041256f695dcd7bec342f68bc9120",
+        "revision": "05d5d2057e683827f693ecdae3cad106cfdff1fd",
         "path": "README.md",
-        "sha256": "c071143e8ed70714861ac4018845fc896d190de1276e30cd62afdc07b384f5cd",
+        "sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
         "authors": [
           "Paul Erdős",
           "Ian Richards"
@@ -32,7 +32,7 @@
           "value": "Fixes one positive real constant for all ordered pairs of integers in the stated range. The result resolves the boundedness question whether the bound is proved or the normalized excess is shown to be unbounded above."
         },
         "zh": {
-          "statement": "设 $\\pi(t)$ 为不超过 $t$ 的素数个数，令 $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ 为保留符号的差值。是否存在同一个实常数 $C>0$，使得\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{对所有整数 }x\\ge y\\ge 2\\text{ 成立}？\n$$\n埃尔德什猜想存在这样的常数。伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\\ge y\\ge2$ 使 $D(x,y)> C y/(\\log y)^2$。证明任一方向即可解决同一个问题。",
+          "statement": "设 $\\pi(t)$ 为不超过 $t$ 的素数个数，令 $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ 为保留符号的差值。是否存在同一个实常数 $C>0$，使得\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{对所有整数 }x\\ge y\\ge 2\\text{ 成立}\n$$\n？\n埃尔德什猜想存在这样的常数。伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\\ge y\\ge2$ 使 $D(x,y)> C y/(\\log y)^2$。证明任一方向即可解决同一个问题。",
           "title": "埃尔德什关于素数计数超额的统一上界",
           "value": "对规定范围内的所有有序整数对固定同一个正实常数。证明统一上界或证明归一化后的超额无上界，都能解决原刊提出的有界性问题。"
         }
