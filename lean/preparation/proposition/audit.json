@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "取 x=3、y=2 时右端点为素数 5，必须计入 π(5)=3；素数 3 则随 π(x) 在区间差中抵消。",
+      "clause": "inclusive-prime-count",
+      "conclusion": "从 π(x+y) 减去 π(x) 后已只留下平移区间中的素数，再减去 π(y) 才得到题面所用的超额。",
+      "definitions": "Nat.primeCounting 计数 ≤t 的素数。区间差 π(x+y)−π(x) 因而计数左开右闭区间 (x,x+y] 中的素数。",
+      "dependencies": "Mathlib 的 Nat.primeCounting 采用含上端点的计数。若改用严格小于参数的函数，必须把自然数参数整体平移一位才能保持三项原值。",
+      "hypotheses": "x 和 y 都是自然数，所以 x+y 也是精确的自然数端点。使用含右端点的计数无需给端点附加素性条件。",
+      "nonvacuity": "在允许的 x=3、y=2 上，计数三值依次为 3、2、1。端点计入会实际影响 π(5) 这一项。",
+      "quantifiers": "素数计数函数在每个合格整数对的三个参数 x+y、x、y 上分别求值，三个求值共用同一函数。",
+      "scope_and_credit": "原刊式 (17) 中的三个 π 项与这里的三个函数参数一一对应。固定稿把原刊的计数记号明确说明给读者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 (3,3) 上，π(6)=3 而两项 π(3) 和为 4，实际差值是 −1。该例能区分实数差和截断的自然数差。",
+      "clause": "signed-excess",
+      "conclusion": "实数差满足 D(x,y)≤C·y/(log y)² 时，等价地给 π(x+y) 加上以 π(x)+π(y) 为基准的单侧上界。",
+      "definitions": "三项素数计数各自在减法之前转为实数，减法左结合形成 π(x+y)−π(x)−π(y)，保留可能的负号。",
+      "dependencies": "Nat.primeCounting 返回自然数，逐项强制转换选定 ℝ 上的减法。若仅在自然数减法后转换，(3,3) 的差值会变成零。",
+      "hypotheses": "自然数约束只用于计数的参数。差值形成以后只要求实数运算，计数项间无需额外的大小假设。",
+      "nonvacuity": "允许的 (2,2) 给出零差值，允许的 (7,3) 给出 4−4−2=−2。实数差可区分这两个取值。",
+      "quantifiers": "对每个合法整数对单独形成差值。量化没有按照差值的符号筛选整数对，负差值也在同一定义内。",
+      "scope_and_credit": "这里对埃尔德什式 (17) 作代数移项，始终考察有符号的单侧超额。原刊两个猜想共用这一个差值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值 C=0 被正性条件排除。有零上界时 C=1 也仍为上界，所以这一端点约定保持实数有界性。",
+      "clause": "uniform-positive-real-constant",
+      "conclusion": "一个 C 同时控制整个归一化差值集合，这正表达埃尔德什所称可实现的 c 有上界。",
+      "definitions": "C 是实数中的统一阈值。若归一化差值有任意实上界 B，则可取 max(1,B) 为满足正性要求的阈值。",
+      "dependencies": "从 D 的不等式转成比值的阈值比较用到尺度为正，从 B 变成正上界则用到实数的全序及最大值。",
+      "hypotheses": "0<C 与全称不等式在同一存在量词内用合取相连。正性必须和统一比较同时由同一个 C 满足。",
+      "nonvacuity": "全称量词覆盖 (2,2) 也覆盖 (y,y) 的无穷族。每点比值有限只允许逐点选阈值，无法直接提供统一的 C。",
+      "quantifiers": "存在量词在两个自然数全称量词之前，先固定 C 再检查所有 x 和 y。先选择点再找常数会给出逐点上界。",
+      "scope_and_credit": "原刊将 c 有界的方向归于埃尔德什。理查兹的任意 c 主张与这一先固定阈值的存在陈述直接对偶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 x=y。若从严格的 x>y 出发，D(y,y)≤D(y+1,y)+1，因为相邻端点移动至多增减一个素数，且 y/(log y)²≥e²/4。",
+      "clause": "ordered-natural-domain",
+      "conclusion": "量化范围正是题面列出的整数 x≥y≥2。固定一项后，仍需控制所有符合顺序的另一项。",
+      "definitions": "分母使用有序对第二项 y。先交换不等长参数时，D 因 x+y 对称保持原值，而尺度须明确按较小项计算。",
+      "dependencies": "对每个固定 y，有 D≤y−π(y)，因为长度 y 的整点区间至多有 y 个素数。这给任意有限小 y 范围一个独立于 x 的归一化上界。",
+      "hypotheses": "自然数包含 0 和 1，第一条蕴含排除这两个 y。第二条蕴含确立 y≤x，因此两个参数都至少为 2。",
+      "nonvacuity": "任取 y≥2，x=y 与 x=y+1 都满足前提。特别是 (2,2) 展示两个非严格范围端点可以同时取等。",
+      "quantifiers": "外层对 x、y 的自然数全称量化由两个连续蕴含限制。固定 y 后，所有自然数 x≥y 都必须满足比较。",
+      "scope_and_credit": "式 (17) 后的争论可用有序整数对表述。D 对称，尺度在 t≥e² 后递增且在 t>1 有正下界，所以对较小参数归一化的统一上界也控制另一参数的归一化比值至一个固定倍数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小值 y=2 处的尺度是 2/(log 2)²，严格有限且为正。若把 y=1 放进范围，对数零会令解析比值失去定义。",
+      "clause": "natural-log-scale",
+      "conclusion": "右端是常数乘以 y/(log y)²。将不等式除以这一正尺度保留比较方向，并给出统一的实数阈值。",
+      "definitions": "Real.log 施加于 y 的实数嵌入，然后对对数取二次幂。分子 C·y 也在实数中计算。",
+      "dependencies": "计算依赖 Mathlib 的 Real.log、自然数到实数强制转换和实数幂及除法。导数表明 t/(log t)² 在 t=e² 达到正最小值。",
+      "hypotheses": "y≥2 使实数 y>1，从而 Real.log y>0。平方仍严格为正，实数除法对应通常的解析归一化。",
+      "nonvacuity": "在 y=2 和 y=3 上分别得到不同的正尺度，统一常数必须适用于这些点及随 y 增长的各个尺度。",
+      "quantifiers": "每个 y 使用它自己的 y/(log y)²，数量级系数 C 随着内层量词变化时始终保持同一个值。",
+      "scope_and_credit": "原刊式 (17) 写作 cy/log²y，目标保留平方在对数上的位置。改用任一固定底数大于 1 的对数只会将 C 乘以一个正的固定因子。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对每个固定阈值，若某一差值恰等于阈值乘尺度，则该点满足上界且不算反例，反向见证必须严格超过。",
+      "clause": "one-sided-upper-bound",
+      "conclusion": "每对要求 D≤C·y/(log y)²，允许等于上界。原式 (17) 的严格大于是对应阈值上的违反条件。",
+      "definitions": "左边是有符号差 D，右边是正尺度乘以阈值。界定的是差值可以有多大，负差值按实数原序比较。",
+      "dependencies": "在实数中可对式 (17) 的两边减去同样的 π(x)+π(y)，也可除以正尺度，两个变换均保持原比较方向。",
+      "hypotheses": "合法整数对上尺度为正，加上 C>0 后右端严格为正。因此非正差值在这些前提下自动满足上界。",
+      "nonvacuity": "例如 (7,3) 的差值是 −2，在任意正阈值下自动满足。可能的困难集中在造成正超额的整数对。",
+      "quantifiers": "英文展示式写明每个有序整数对均须满足非严格上界。这是先为全体固定 C 后的逐对比较。",
+      "scope_and_credit": "埃尔德什询问式 (17) 可实现的 c 是否有上界。由施特劳斯式 (16) 可推出 D≤2π(y/2)−π(y)，再用 π(t)=t/log t+O(t/(log t)²) 得到所需的同阶上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "中文链式范围两个比较均允许取等，(2,2) 与英文及 Lean 中的最小对相同。边界点也进入统一上界的检查。",
+      "clause": "chinese-displayed-domain-and-bound",
+      "conclusion": "第 5 版保留全部公式项及 ≤ 的方向。全角问号独占公式闭合后的文本行，仍把上面的句子读为同一个存在性问题。",
+      "definitions": "中文展示式沿用同段先定义的 D 和中文假设中的自然对数，与英文展示式具有相同的差值和分母。",
+      "dependencies": "KaTeX 0.19.1 在严格模式下渲染第 37 至 40 行的展示公式。第 41 行问号由正文保留，数学内容只依赖原有 TeX 关系符及中文文本。",
+      "hypotheses": "中文版将 x≥y≥2 排在公式中。Lean 的 2≤y 与 y≤x 两条前提按相反书写顺序表达同一个链式范围。",
+      "nonvacuity": "在 (3,3) 处代入中文版得 −1≤3C/(log 3)²，和英文逐项得到同一个实数比较。",
+      "quantifiers": "中文的“对所有整数”覆盖范围内的每对取值。句首“同一个实常数”固定这个展示式中所有点共用的参数。",
+      "scope_and_credit": "中文问号调整承载埃尔德什的同一上界问句。紧接的中文正文另述理查兹对所有正实阈值给反例的方向。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "固定有限阈值 Y 时，2≤y≤Y 上的归一化差值至多为 (log Y)²，故充分大 y 的上界可向下延拓。",
+      "clause": "unconditional-hypotheses",
+      "conclusion": "目标直接主张全域上界。若证明中采用某个附加猜想作未解除假设，所得条件命题与此处闭合目标具有不同强度。",
+      "definitions": "wishpool_target_prop 定义为 Prop。noncomputable 是定义的修饰词，实际命题体从对实常数的存在量词开始。",
+      "dependencies": "所引 Mathlib 提供计数和实数算术。用容许集得到素数区间下界所需的元组猜想属于历史推导，目标仅调用定义。",
+      "hypotheses": "逐对只需要 y≥2 和 y≤x，C 的正性随其存在性一起要求。素数元组、施特劳斯式以及任何密度假设均未作为蕴含前件。",
+      "nonvacuity": "例如 (3,2) 已满足声明前件，无须给定任何素数元组见证。对这样的点，内层命题就是具体实数不等式。",
+      "quantifiers": "声明是闭合命题。参数 C、x、y 各自被内部量词绑定，声明头没有要求输入一个猜想或外部证明。",
+      "scope_and_credit": "原刊第 81 页上半谈元组实现，式 (17) 后把有界性列为未决争论。稿件的先前工作署名区分了这两层主张。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个点恰落在给定阈值时不能作为该阈值的否证。即使要求原刊中所有实 c，任取更大的正阈值即可覆盖 c≤0。",
+      "clause": "richards-strict-negation",
+      "conclusion": "理查兹的断言恰为 Lean 中整条存在命题的否定。证明每个正实阈值都有严格反例即可否证这一个目标。",
+      "definitions": "实数全序给出 ¬(D≤C·f) 当且仅当 D>C·f，其中 f=y/(log y)²。否定前后使用同一个有符号差值和尺度。",
+      "dependencies": "此对应使用经典量词否定、合取及蕴含的等价变换，以及实数全序。尺度正性允许把严格反例写成归一化比值超出阈值。",
+      "hypotheses": "否定内层蕴含要求见证满足 2≤y 且 y≤x。正性仍限制阈值，所以见证需要给出真正的正超额。",
+      "nonvacuity": "任何一个固定整数对的比值都有限。选比它更大的正阈值就排除这个点，故反向断言需要可随阈值变化的见证。",
+      "quantifiers": "经典否定把存在的正实 C 改为每个正实 C 都需检查，把对所有有序整数对的比较改为存在合格见证。",
+      "scope_and_credit": "原刊式 (17) 后把任意 c 可越过的方向归于理查兹，把 c 有界的方向归于埃尔德什。新稿中文、英文保留这项归属。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2616cb87b9fc5855ec8aea9569fea42c2e287a0d5bcf03bef89b0552a87a764d",
+  "repository": "lean4human/L4H-20261216-024910-64BF-ErdosUniformPrimeCountingExcess",
+  "reviewer_operation": "site-review-bC8kT8Zes5zG6QC3_0kRy2o1KQOCpfeheM7DXtdOpXw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 81 页将三层陈述放在同一页。式 (16) 是施特劳斯相关上界。式 (17) 后先给下界叙述的量词“for every y > y₀ and infinitely many values of x”，随后写“Richards conjectures that for every c there are values of x and y for which (17) holds and I conjecture that c in (17) must be bounded.” 把 π(x)+π(y) 移到左端，再用正尺度 f(y)=y/(log y)² 归一化，两句分别给出无上界与有上界。源文没有把前一句下界叙述的无穷多个 x 继承到两个猜想中。对于每个有限的 y 范围，D≤y−π(y)，所以限制到充分大的 y 不改变归一化有界性。顺序也与有界性相容。交换参数保持 D，且对 2≤a≤b 有 f(a)≤Kf(b)，可取 K=max(1, max_{2≤t≤e²} f(t)/(e²/4))，因为 f 在 e² 后递增且最小值是 e²/4。若从严格 x>y 开始，D(y,y)≤D(y+1,y)+1，可用同一正尺度下界吸收该单位差。这些有界误差和固定倍数保留了原刊问的有界性，同时说明第 5 版的明确边界。后一段的好整数密度是新猜想。正文第 5 至 18 行和第 36 至 46 行分别给出同一命题的定义、范围、上界、假设及相反方向。Lean 声明相应绑定一个实阈值和两个自然数，用实数差和自然对数作比较。",
+  "source_digest": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
+  "target_id": "proposition"
+}
