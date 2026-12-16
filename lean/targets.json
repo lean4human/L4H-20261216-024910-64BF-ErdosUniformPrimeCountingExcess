@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85",
-      "source": {
-        "revision": "05d5d2057e683827f693ecdae3cad106cfdff1fd",
-        "path": "README.md",
-        "sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
-        "authors": [
-          "Paul Erdős",
-          "Ian Richards"
-        ],
-        "locator": "Section 6, printed p. 81 (PDF p. 8), the paragraph immediately following equation (17).",
-        "prior_credit": "Paul Erdős conjectured the uniform upper bound. Ian Richards conjectured its negation in the same passage. Douglas Hensley and Ian Richards established the positive lower-bound scale for admissible sets, which transfers to primes under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the different upper bound in equation (16), which implies the Erdős direction."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\pi(t)$ be the number of primes up to and including $t$, and let $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ be the signed difference. Is there a single real constant $C>0$ such that\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{for every pair of integers }x\\ge y\\ge 2?\n$$\nErdős conjectured that such a constant exists. Ian Richards conjectured that for every real $C>0$ there are integers $x\\ge y\\ge2$ with $D(x,y)>C y/(\\log y)^2$. A proof in either direction settles the same question.",
@@ -36,7 +23,44 @@
           "title": "埃尔德什关于素数计数超额的统一上界",
           "value": "对规定范围内的所有有序整数对固定同一个正实常数。证明统一上界或证明归一化后的超额无上界，都能解决原刊提出的有界性问题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "y=2 时 Real.log 2>0，且两整数区间至多有一个素数，所以 D(x,2)≤0。x=y 时同样计入。若从 x>y 的表述出发，把 x 从 y 改为 y+1 至多使差值向下变 1，此单位误差可由正且有全局下界的尺度吸收。",
+        "correspondence": {
+          "conclusion": "同一个正实常数 C 对所有允许整数对同时满足 D(x,y)≤C·y/(log y)²。因为尺度为正，取逻辑否定恰得每个正实 C 都有一对见证满足严格反向不等式。",
+          "correspondence": "将式 (17) 移项得 D(x,y)>c·y/(log y)²。以正的 y/(log y)² 相除后，原刊所谓 c 有界等价于这些比值有统一上界。有任何实上界时都可增大为正实上界。",
+          "definitions": "π(t) 计数不超过 t 的素数。先在自然数中求 x+y，再将三项素数计数分别嵌入实数取有符号差。Real.log 取自然对数，平方作用于对数值。",
+          "hypotheses": "x、y 为自然数，顺序为 2≤y≤x。源段中“充分大的 y、无穷多个 x”描述所引下界。目标量化时使用有序范围和使对数非零的下端点。",
+          "reviewer": "site-review-bC8kT8Zes5zG6QC3_0kRy2o1KQOCpfeheM7DXtdOpXw",
+          "scope": "目标固定式 (17) 后两项相反猜想所问的有界性。原刊式 (16) 提供足够条件，同页随后关于好整数密度的猜想涉及另一项量化。题面中英文使用相同的上界、范围和否定。",
+          "source_statement": "1985 年原刊第 6 节印刷第 81 页。式 (17) 对应正的尺度 y/(log y)²。紧接该式的段落记载理查兹主张任意 c 均可越过，埃尔德什主张使该式成立的 c 有上界。"
+        },
+        "dependencies": "Lean 文本引入 Mathlib，使用 Nat.primeCounting、Real.log、实数强制转换和实数运算。素数元组猜想仅用于历史下界的转译。可由整数区间的计数上界吸收有限个小 y，也可用素数计数的二阶误差估计说明施特劳斯式 (16) 的蕴含。",
+        "domains": "Lean 在 ℕ 中枚举 x、y。所有满足 x≥y≥2 的整数对唯一对应到这两个自然数。常数、差值和归一化尺度在 ℝ 中比较，因此可表达负的超额及任意实阈值。",
+        "evidence": {
+          "audit_sha256": "3bbb309b1a2e99f6deac352c4a9161305029c384e7cc247d2b8c53eb7a761b58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2616cb87b9fc5855ec8aea9569fea42c2e287a0d5bcf03bef89b0552a87a764d"
+        },
+        "nonvacuity": "例如 (x,y)=(2,2) 与 (3,3) 都满足前提，差值分别为 0 与 −1。每个 y≥2 都有 x=y 作为可取点，且所有这些点的对数分母严格为正。",
+        "preparer": "site-publication-05d5d2057e683827f693ecdae3cad106cfdff1fd",
+        "reviewer": "site-review-bC8kT8Zes5zG6QC3_0kRy2o1KQOCpfeheM7DXtdOpXw",
+        "source_sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4",
+        "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ian Richards"
+        ],
+        "locator": "Section 6, printed p. 81 (PDF p. 8), the paragraph immediately following equation (17).",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős conjectured the uniform upper bound. Ian Richards conjectured its negation in the same passage. Douglas Hensley and Ian Richards established the positive lower-bound scale for admissible sets, which transfers to primes under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the different upper bound in equation (16), which implies the Erdős direction.",
+        "revision": "05d5d2057e683827f693ecdae3cad106cfdff1fd",
+        "sha256": "ae5bb1dc70dfd47e8d84400ba2c7955ef9c43aa08007e50c5460bc0f5a2d1db4"
+      },
+      "state": "ready",
+      "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85"
     }
   }
 }
