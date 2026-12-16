@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-024910-64BF-ErdosUniformPrimeCountingExcess",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7f8d219098aa3682737f26056bcf76e4635d8fd473884d039b0b72bcf7b08d85",
+      "source": {
+        "revision": "db7b59cc36f712bd086e413f3f85058b758fb8ef",
+        "path": "README.md",
+        "sha256": "c100181309500b55a2cc74e35946dfa864663615059d36e260f37ff8016920c7",
+        "authors": [
+          "Paul Erdős",
+          "Ian Richards"
+        ],
+        "locator": "Section 6, printed p. 81 (PDF p. 8), the paragraph immediately following equation (17).",
+        "prior_credit": "Paul Erdős conjectured the uniform upper bound. Ian Richards conjectured its negation in the same passage. Douglas Hensley and Ian Richards established the positive lower-bound scale for admissible sets, which transfers to primes under the Hardy–Littlewood prime-tuples conjecture. Ernst Straus proposed the different upper bound in equation (16), which implies the Erdős direction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\pi(t)$ be the number of primes up to and including $t$, and let $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ be the signed difference. Is there a single real constant $C>0$ such that\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{for every pair of integers }x\\ge y\\ge 2?\n$$\nErdős conjectured that such a constant exists. Ian Richards conjectured that for every real $C>0$ there are integers $x\\ge y\\ge2$ with $D(x,y)>C y/(\\log y)^2$. A proof in either direction settles the same question.",
+          "title": "Erdős on a uniform upper bound for prime counting excess",
+          "value": "Fixes one positive real constant for all ordered pairs of integers in the stated range. The result resolves the boundedness question whether the bound is proved or the normalized excess is shown to be unbounded above."
+        },
+        "zh": {
+          "statement": "设 $\\pi(t)$ 为不超过 $t$ 的素数个数，令 $D(x,y)=\\pi(x+y)-\\pi(x)-\\pi(y)$ 为保留符号的差值。是否存在同一个实常数 $C>0$，使得\n$$\nD(x,y)\\le C\\,\\frac{y}{(\\log y)^2}\n\\qquad\\text{对所有整数 }x\\ge y\\ge 2\\text{ 成立}？\n$$\n埃尔德什猜想存在这样的常数。伊恩·理查兹猜想，对任意实数 $C>0$，都存在整数 $x\\ge y\\ge2$ 使 $D(x,y)> C y/(\\log y)^2$。证明任一方向即可解决同一个问题。",
+          "title": "埃尔德什关于素数计数超额的统一上界",
+          "value": "对规定范围内的所有有序整数对固定同一个正实常数。证明统一上界或证明归一化后的超额无上界，都能解决原刊提出的有界性问题。"
+        }
+      }
+    }
+  }
 }
